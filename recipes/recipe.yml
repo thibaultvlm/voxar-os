@@ -1,45 +1,40 @@
----
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
-# image will be published to ghcr.io/<user>/<name>
-name: template
-# description will be included in the image's metadata
-description: This is my personal OS image.
+# =========================================
+#  Voxar OS - recette de construction
+# =========================================
 
-# the base image to build on top of (FROM) and the version tag to use
-base-image: ghcr.io/ublue-os/silverblue-main
-image-version: latest # You can pin to a specific version of Fedora as well
+# Nom de l'image (elle sera publiée sur ghcr.io/<ton-pseudo>/voxar-os)
+name: voxar-os
+description: Voxar OS - le meilleur de Mac et Windows, optimisé pour le jeu et la bureautique.
 
-# module configuration, executed in order
-# you can include multiple instances of the same module
+# Base : Fedora Kinoite (KDE Plasma) préparée par Universal Blue
+# (codecs, pilotes et petits correctifs déjà inclus)
+base-image: ghcr.io/ublue-os/kinoite-main
+image-version: latest
+
 modules:
-  - type: files
-    files:
-      - source: system
-        destination: / # copies files/system/* (* means everything inside it) into your image's root folder /
-
+  # --- Paquets système (installés dans l'image) ---
   - type: dnf
-    repos:
-      copr:
-        - atim/starship
     install:
       packages:
-        - micro
-        - starship
-    remove:
-      packages:
-        # example: removing firefox (in favor of the flatpak)
-        # "firefox" is the main package, "firefox-langpacks" is a dependency
-        - firefox
-        - firefox-langpacks # also remove firefox dependency (not required for all packages, this is a special case)
+        - fastfetch      # affiche les infos système (pour tester que ton image est bien la tienne)
+        - gamemode       # optimise le CPU pendant les jeux
+        - mangohud       # overlay FPS / températures en jeu
+        - htop           # moniteur système en terminal
 
+  # --- Applications (Flatpak, installées au premier démarrage) ---
   - type: default-flatpaks
     configurations:
-      - notify: true # Send notification after install/uninstall is finished (true/false)
-        scope: system
-        # If no repo information is specified, Flathub will be used by default
-        install: # system flatpaks we want all users to have and not remove
-          - org.mozilla.firefox
-          - org.gnome.Loupe
-      - scope: user # Also add Flathub user repo, but no user packages
+      - scope: system
+        notify: true
+        install:
+          - com.valvesoftware.Steam          # Steam + Proton
+          - com.heroicgameslauncher.hgl      # Epic Games / GOG / Amazon
+          - net.lutris.Lutris                # autres jeux et launchers
+          - net.davidotek.pupgui2            # ProtonUp-Qt : gérer les versions de Proton
+          - org.mozilla.firefox              # navigateur
+          - org.libreoffice.LibreOffice      # bureautique
+          - org.videolan.VLC                 # lecteur vidéo
 
-  - type: signing # this sets up the proper policy & signing files for signed images to work fully
+  # --- Signature de l'image (obligatoire, laisse-le à la fin) ---
+  - type: signing
