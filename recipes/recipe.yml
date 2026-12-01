@@ -3,38 +3,41 @@
 #  Voxar OS - recette de construction
 # =========================================
 
-# Nom de l'image (elle sera publiée sur ghcr.io/<ton-pseudo>/voxar-os)
 name: voxar-os
 description: Voxar OS - le meilleur de Mac et Windows, optimisé pour le jeu et la bureautique.
 
-# Base : Fedora Kinoite (KDE Plasma) préparée par Universal Blue
-# (codecs, pilotes et petits correctifs déjà inclus)
-base-image: ghcr.io/ublue-os/kinoite-main
-image-version: latest
+# Base : Fedora Kinoite officielle (KDE Plasma), disponible en x86_64 et ARM64
+base-image: quay.io/fedora/fedora-kinoite
+image-version: 45
+
+# Construit pour les PC (amd64) ET pour ta VM sur Mac Apple Silicon (arm64)
+platforms:
+  - linux/amd64
+  - linux/arm64
 
 modules:
-  # --- Paquets système (installés dans l'image) ---
+  # --- Paquets système ---
   - type: dnf
     install:
       packages:
-        - fastfetch      # affiche les infos système (pour tester que ton image est bien la tienne)
-        - gamemode       # optimise le CPU pendant les jeux
-        - mangohud       # overlay FPS / températures en jeu
-        - htop           # moniteur système en terminal
+        - fastfetch
+        - gamemode
+        - mangohud
+        - htop
 
-  # --- Applications (Flatpak, installées au premier démarrage) ---
+  # --- Applications Flatpak (installées au premier démarrage) ---
   - type: default-flatpaks
     configurations:
       - scope: system
         notify: true
         install:
-          - com.valvesoftware.Steam          # Steam + Proton
-          - com.heroicgameslauncher.hgl      # Epic Games / GOG / Amazon
-          - net.lutris.Lutris                # autres jeux et launchers
-          - net.davidotek.pupgui2            # ProtonUp-Qt : gérer les versions de Proton
-          - org.mozilla.firefox              # navigateur
-          - org.libreoffice.LibreOffice      # bureautique
-          - org.videolan.VLC                 # lecteur vidéo
+          - com.valvesoftware.Steam
+          - com.heroicgameslauncher.hgl
+          - net.lutris.Lutris
+          - net.davidotek.pupgui2
+          - org.mozilla.firefox
+          - org.libreoffice.LibreOffice
+          - org.videolan.VLC
 
-  # --- Signature de l'image (obligatoire, laisse-le à la fin) ---
+  # --- Signature (toujours en dernier) ---
   - type: signing
