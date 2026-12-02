@@ -14,6 +14,13 @@ platforms:
   - linux/arm64
 
 modules:
+  # --- Fichiers Voxar (thème, disposition, fond d'écran) ---
+  # Copie tout le contenu de files/system/ à la racine du système
+  - type: files
+    files:
+      - source: system
+        destination: /
+
   # --- Paquets système ---
   - type: dnf
     install:

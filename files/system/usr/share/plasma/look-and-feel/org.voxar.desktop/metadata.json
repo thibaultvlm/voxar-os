@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [ { "Name": "Thibault" } ],
+        "Description": "Thème global de Voxar OS",
+        "Id": "org.voxar.desktop",
+        "License": "GPL-2.0-or-later",
+        "Name": "Voxar",
+        "Version": "0.1"
+    },
+    "X-Plasma-APIVersion": "2"
+}

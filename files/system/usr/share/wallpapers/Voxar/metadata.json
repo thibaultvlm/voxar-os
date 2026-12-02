@@ -1,0 +1,8 @@
+{
+    "KPlugin": {
+        "Authors": [ { "Name": "Thibault" } ],
+        "Id": "Voxar",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Voxar"
+    }
+}
