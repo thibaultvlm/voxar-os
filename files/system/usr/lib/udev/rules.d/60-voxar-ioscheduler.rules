@@ -1,0 +1,7 @@
+# Voxar OS - ordonnanceur disque adapté au type de disque
+# NVMe : aucun ordonnanceur (le plus rapide)
+ACTION=="add|change", KERNEL=="nvme[0-9]*n[0-9]*", ATTR{queue/scheduler}="none"
+# SSD SATA / eMMC : mq-deadline
+ACTION=="add|change", KERNEL=="sd[a-z]*|mmcblk[0-9]*", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="mq-deadline"
+# Disque dur classique : bfq (meilleure réactivité du bureau)
+ACTION=="add|change", KERNEL=="sd[a-z]*", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="bfq"

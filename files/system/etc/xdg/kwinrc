@@ -1,0 +1,27 @@
+[org.kde.kdecoration2]
+library=org.kde.breeze
+theme=Breeze
+# Boutons de fenêtre à gauche, dans l'ordre macOS : fermer, réduire, agrandir
+ButtonsOnLeft=XIA
+ButtonsOnRight=
+ShowToolTips=false
+
+[Compositing]
+# Jeux en plein écran : latence minimale
+AllowTearing=true
+
+[Plugins]
+blurEnabled=true
+contrastEnabled=true
+# Effets décoratifs coûteux désactivés
+wobblywindowsEnabled=false
+magiclampEnabled=false
+
+[Effect-blur]
+BlurStrength=10
+NoiseStrength=2
+
+[Windows]
+# Coins d'écran sans actions surprises
+ElectricBorderMaximize=true
+ElectricBorderTiling=true

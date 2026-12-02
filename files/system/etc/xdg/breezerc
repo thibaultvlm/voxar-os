@@ -1,0 +1,15 @@
+[Style]
+# Menus translucides : avec le flou KWin, effet verre dépoli
+MenuOpacity=70
+ToolBarDrawItemSeparator=false
+TabBarDrawCenteredTabs=true
+
+[Common]
+OutlineIntensity=OutlineOff
+ShadowSize=ShadowLarge
+ShadowStrength=90
+
+[Windeco]
+TitleAlignment=AlignCenterFullWidth
+ButtonSize=ButtonDefault
+DrawBorderOnMaximizedWindows=false

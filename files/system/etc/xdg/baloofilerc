@@ -1,0 +1,4 @@
+# Voxar OS - indexation des fichiers désactivée par défaut
+# (gros gain en disque et CPU ; réactivable dans les paramètres)
+[Basic Settings]
+Indexing-Enabled=false

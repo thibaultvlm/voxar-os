@@ -14,8 +14,7 @@ platforms:
   - linux/arm64
 
 modules:
-  # --- Fichiers Voxar (thème, disposition, fond d'écran) ---
-  # Copie tout le contenu de files/system/ à la racine du système
+  # --- Fichiers Voxar (thème, couleurs, optimisations) ---
   - type: files
     files:
       - source: system
@@ -29,12 +28,19 @@ modules:
         - gamemode
         - mangohud
         - htop
-        - papirus-icon-theme   # icônes colorées pour le dock et les applis
+        - papirus-icon-theme
 
-  # --- Branding Voxar OS ---
+  # --- Branding + paquets optionnels (police Inter, effet Glass) ---
   - type: script
     scripts:
       - branding.sh
+      - voxar-extras.sh
+
+  # --- Services inutiles au démarrage ---
+  - type: systemd
+    system:
+      disabled:
+        - NetworkManager-wait-online.service
 
   # --- Applications Flatpak (installées au premier démarrage) ---
   - type: default-flatpaks
