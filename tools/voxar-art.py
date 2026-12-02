@@ -264,7 +264,7 @@ def plasma_theme():
     for n in ("floating-center",):
         x, y = d.place(2, 2)
         d.element(n, x, y, 2, 2, [])
-    shadow_frame(d, S=18, R=22, a=0.28)
+    # pas d'ombre sous le dock ni la barre : comme macOS, le verre suffit
     write(base + "widgets/panel-background.svg", d.svg())
 
     # Popups (menu d'applications, zone de notification, calendrier, notifications...)
@@ -320,6 +320,141 @@ def plasma_theme():
             path("M%s,%s A%s %s 0 0 1 %s,%s Z" % (f(x), f(y + y0), f(rr), f(rr), f(x), f(y + y1)), c)])
         hints(d, p, (1, 1, 1, 6))
     write(base + "widgets/tasks.svg", d.svg())
+
+    plasma_widgets(base)
+
+
+ACCENT = (109, 76, 245)
+
+
+def acc(a):
+    return ACCENT + (a,)
+
+
+def plain_frame(doc, prefix, R, fill, rim=None, margins=(4, 4, 4, 4), rim_w=1.0, mask=False):
+    """Cadre arrondi à couleur unie (+ liseré optionnel)."""
+    glass_frame(doc, prefix, R=R, fill_top=fill, fill_bot=fill,
+                rim_top=rim if rim else (0, 0, 0, 0), rim_bot=rim if rim else (0, 0, 0, 0),
+                margins=margins, mask=mask, rim_w=rim_w)
+
+
+def circle_el(doc, name, size, r, fill, ring=None, ring_w=1.0, shadow=None):
+    x, y = doc.place(size, size)
+    cx, cy = x + size / 2, y + size / 2
+    shapes = []
+    if shadow:
+        shapes.append('<circle cx="%s" cy="%s" r="%s" %s/>' % (f(cx), f(cy + 0.8), f(r + 0.8), paint(shadow)))
+    if fill:
+        shapes.append('<circle cx="%s" cy="%s" r="%s" %s/>' % (f(cx), f(cy), f(r), paint(fill)))
+    if ring:
+        shapes.append('<circle cx="%s" cy="%s" r="%s" fill="none" stroke="%s" stroke-opacity="%s" stroke-width="%s"/>'
+                      % (f(cx), f(cy), f(r - ring_w / 2), col(ring), f(alpha(ring)), f(ring_w)))
+    doc.element(name, x, y, size, size, shapes)
+
+
+def blank(doc, name, w_, h_):
+    x, y = doc.place(w_, h_)
+    doc.element(name, x, y, w_, h_, [])
+
+
+def plasma_widgets(base):
+    """Composants des popups (son, réseau, presse-papier, calendrier, notifications, menu...)."""
+    # Surlignage des éléments de liste (menus, listes des popups)
+    d = Doc()
+    stretch_hint(d)
+    plain_frame(d, "normal", 8, (0, 0, 0, 0), margins=(4, 6, 6, 4))
+    plain_frame(d, "hover", 8, w(0.09), margins=(4, 6, 6, 4))
+    plain_frame(d, "selected", 8, acc(0.55), margins=(4, 6, 6, 4))
+    plain_frame(d, "selected+hover", 8, acc(0.70), margins=(4, 6, 6, 4))
+    write(base + "widgets/viewitem.svg", d.svg())
+
+    # Éléments de liste "anciens" (listitem)
+    d = Doc()
+    stretch_hint(d)
+    plain_frame(d, "normal", 8, (0, 0, 0, 0), margins=(4, 6, 6, 4))
+    plain_frame(d, "hover", 8, w(0.09), margins=(4, 6, 6, 4))
+    plain_frame(d, "pressed", 8, w(0.15), margins=(4, 6, 6, 4))
+    plain_frame(d, "section", 8, (0, 0, 0, 0), margins=(4, 6, 6, 4))
+    write(base + "widgets/listitem.svg", d.svg())
+
+    # Champs de texte / recherche : capsule de verre, anneau violet au focus
+    d = Doc()
+    stretch_hint(d)
+    plain_frame(d, "base", 10, w(0.08), rim=w(0.12), margins=(6, 10, 10, 6))
+    plain_frame(d, "hover", 10, (0, 0, 0, 0), rim=w(0.24), margins=(6, 10, 10, 6))
+    plain_frame(d, "focus", 10, (0, 0, 0, 0), rim=acc(0.95), rim_w=2.0, margins=(6, 10, 10, 6))
+    plain_frame(d, "focusframe", 10, (0, 0, 0, 0), rim=acc(0.95), rim_w=2.0, margins=(6, 10, 10, 6))
+    blank(d, "hint-focus-over-base", 2, 2)
+    write(base + "widgets/lineedit.svg", d.svg())
+
+    # Boutons : verre clair, boutons d'outils plats qui s'éclairent au survol
+    d = Doc()
+    stretch_hint(d)
+    plain_frame(d, "normal", 9, w(0.11), rim=w(0.14), margins=(5, 10, 10, 5), mask=True)
+    plain_frame(d, "pressed", 9, w(0.05), rim=w(0.10), margins=(5, 10, 10, 5))
+    plain_frame(d, "hover", 9, w(0.06), rim=w(0.22), margins=(5, 10, 10, 5))
+    plain_frame(d, "focus", 9, (0, 0, 0, 0), rim=acc(0.95), rim_w=2.0, margins=(5, 10, 10, 5))
+    plain_frame(d, "toolbutton-hover", 9, w(0.10), margins=(5, 8, 8, 5))
+    plain_frame(d, "toolbutton-pressed", 9, w(0.16), margins=(5, 8, 8, 5))
+    plain_frame(d, "toolbutton-focus", 9, (0, 0, 0, 0), rim=acc(0.95), rim_w=2.0, margins=(5, 8, 8, 5))
+    write(base + "widgets/button.svg", d.svg())
+
+    # Curseurs (volume, luminosité...) : rail épais, partie active violette, bouton blanc
+    d = Doc()
+    plain_frame(d, "groove", 3, w(0.16), margins=(0, 0, 0, 0))
+    plain_frame(d, "groove-highlight", 3, acc(1.0), margins=(0, 0, 0, 0))
+    for o in ("horizontal", "vertical"):
+        circle_el(d, o + "-slider-handle", 20, 9, (250, 250, 252, 1), ring=(0, 0, 0, 0.12), shadow=(0, 0, 0, 0.25))
+        circle_el(d, o + "-slider-hover", 20, 9, (255, 255, 255, 1), ring=(0, 0, 0, 0.12), shadow=(0, 0, 0, 0.3))
+        circle_el(d, o + "-slider-focus", 24, 11, None, ring=acc(0.9), ring_w=2.0)
+        circle_el(d, o + "-slider-shadow", 26, 10.5, (0, 0, 0, 0.12))
+    blank(d, "hint-handle-size", 20, 20)
+    write(base + "widgets/slider.svg", d.svg())
+
+    # Interrupteurs façon macOS : capsule violette quand actif, pastille blanche à l'intérieur
+    d = Doc()
+    stretch_hint(d)
+    plain_frame(d, "active", 8, acc(1.0), margins=(0, 0, 0, 0))
+    plain_frame(d, "inactive", 8, w(0.20), margins=(0, 0, 0, 0))
+    blank(d, "hint-bar-size", 32, 16)
+    circle_el(d, "handle", 16, 6.6, (255, 255, 255, 1), shadow=(0, 0, 0, 0.25))
+    circle_el(d, "handle-hover", 16, 6.6, (255, 255, 255, 1), shadow=(0, 0, 0, 0.3))
+    circle_el(d, "handle-pressed", 16, 6.6, (235, 235, 240, 1), shadow=(0, 0, 0, 0.3))
+    circle_el(d, "handle-focus", 20, 9, None, ring=acc(0.9), ring_w=2.0)
+    circle_el(d, "handle-shadow", 18, 7.8, (0, 0, 0, 0.10))
+    write(base + "widgets/switch.svg", d.svg())
+
+    # Onglets : segment clair arrondi (contrôle segmenté macOS)
+    d = Doc()
+    stretch_hint(d)
+    for o in ("north", "south", "east", "west"):
+        plain_frame(d, o + "-active-tab", 7, w(0.14), rim=w(0.10), margins=(4, 8, 8, 4))
+    write(base + "widgets/tabbar.svg", d.svg())
+
+    # Barres de défilement fines, sans rail, qui s'épaississent au survol
+    d = Doc()
+    for o in ("vertical", "horizontal"):
+        plain_frame(d, "background-" + o, 3, (0, 0, 0, 0), margins=(0, 0, 0, 0))
+    plain_frame(d, "slider", 3, w(0.30), margins=(0, 0, 0, 0))
+    plain_frame(d, "mouseover-slider", 3, w(0.50), margins=(0, 0, 0, 0))
+    blank(d, "hint-scrollbar-size", 6, 6)
+    write(base + "widgets/scrollbar.svg", d.svg())
+
+    # En-têtes / pieds des popups : simple filet de séparation, pas de bandeau
+    d = Doc()
+    stretch_hint(d)
+    for prefix, line_at_bottom in (("header", True), ("footer", False)):
+        R, E = 4, 4
+        p = prefix + "-"
+        for part, (pw, ph) in (("topleft", (R, R)), ("topright", (R, R)), ("left", (R, E)), ("center", (E, E)),
+                               ("right", (R, E)), ("bottomleft", (R, R)), ("bottomright", (R, R))):
+            blank(d, p + part, pw, ph)
+        for part, bottom in (("top", False), ("bottom", True)):
+            x, y = d.place(E, R)
+            shapes = [rect(x, y + R - 1, E, 1, w(0.09))] if bottom == line_at_bottom else []
+            d.element(p + part, x, y, E, R, shapes)
+    hints(d, "", (6, 8, 8, 6))
+    write(base + "widgets/plasmoidheading.svg", d.svg())
 
 
 # ---------------------------------------------------------------------------
@@ -752,6 +887,10 @@ def icons():
         "accessories-calculator": icon_calculator(),
         "spectacle": icon_screenshot(),
         "utilities-system-monitor": icon_monitor(),
+        "filelight": icon_disk_usage(),
+        "hwinfo": icon_sysinfo(),
+        "kdeconnect": icon_phone_link(),
+        "partitionmanager": icon_disk_utility(),
     }
     for name, svg in apps.items():
         write(base + "scalable/apps/%s.svg" % name, svg)
@@ -777,6 +916,10 @@ def icons():
         "accessories-calculator": ["kcalc", "org.kde.kcalc"],
         "spectacle": ["org.kde.spectacle"],
         "utilities-system-monitor": ["org.kde.plasma-systemmonitor", "ksysguard"],
+        "filelight": ["org.kde.filelight"],
+        "hwinfo": ["org.kde.kinfocenter", "kinfocenter"],
+        "kdeconnect": ["org.kde.kdeconnect.app", "kdeconnect-app"],
+        "partitionmanager": ["org.kde.partitionmanager"],
     }
     apps_dir = os.path.join(ROOT, base, "scalable/apps")
     for target, names in aliases.items():
@@ -846,6 +989,54 @@ def squircle_clip_hills(icon):
         d = "M" + " L".join("%s,%s" % (f(x), f(y)) for x, y in allp) + " Z"
         out.append('<path d="%s" fill="%s"/>' % (d, icon.lin(top, bot)))
     return out
+
+
+def icon_disk_usage():
+    i = Icon((64, 64, 72), (24, 24, 30))
+    segs = [(0.30, "#0a84ff"), (0.22, "#30d158"), (0.18, "#ff9f0a"), (0.14, "#bf5af2"), (0.16, "#ff375f")]
+    r, c = 30, 2 * math.pi * 30
+    start = 0.0
+    for frac, color in segs:
+        i.add('<circle cx="64" cy="64" r="%s" fill="none" stroke="%s" stroke-width="16" stroke-dasharray="%s %s" '
+              'stroke-dashoffset="%s" transform="rotate(-90 64 64)"/>' % (r, color, f(frac * c - 2), f(c), f(-start * c)))
+        start += frac
+    i.add('<circle cx="64" cy="64" r="18" fill="#1c1c22"/>')
+    return i.finish()
+
+
+def icon_sysinfo():
+    i = Icon((120, 130, 150), (60, 66, 82))
+    i.add(rrect(38, 38, 52, 52, 8, i.lin((236, 238, 244), (196, 200, 212))))
+    for k in range(4):
+        for side in ((30, 44 + k * 12, 8, 4), (90, 44 + k * 12, 8, 4), (44 + k * 12, 30, 4, 8), (44 + k * 12, 90, 4, 8)):
+            i.add(rrect(*side, 1.5, "#e6e8ee"))
+    i.add(rrect(50, 50, 28, 28, 5, "#3a3f52"))
+    i.add('<text x="64" y="72" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">i</text>')
+    return i.finish()
+
+
+def icon_phone_link():
+    i = Icon((92, 220, 140), (24, 160, 80))
+    i.add(rrect(44, 24, 40, 80, 9, "#ffffff"))
+    i.add(rrect(48, 32, 32, 60, 4, "#1d6b3c"))
+    i.add(rrect(58, 96, 12, 3, 1.5, "#1d6b3c"))
+    for k, a in enumerate((0.9, 0.6)):
+        rr = 22 + k * 10
+        i.add('<path d="M%s,52 a%s,%s 0 0 1 0,24" fill="none" stroke="#ffffff" stroke-opacity="%s" stroke-width="5" stroke-linecap="round"/>'
+              % (f(88 + k * 8), rr / 2, rr / 2, a))
+    return i.finish()
+
+
+def icon_disk_utility():
+    i = Icon((176, 180, 192), (110, 114, 126))
+    i.add(rrect(28, 34, 72, 60, 10, i.lin((246, 246, 250), (206, 208, 216))))
+    i.add('<circle cx="64" cy="60" r="18" fill="#3a3a44"/>')
+    i.add('<path d="M64,60 L64,42 A18,18 0 0 1 81,66 Z" fill="#0a84ff"/>')
+    i.add('<path d="M64,60 L81,66 A18,18 0 0 1 52,74 Z" fill="#30d158"/>')
+    i.add('<circle cx="64" cy="60" r="5" fill="#e8e8ee"/>')
+    i.add(rrect(36, 84, 18, 4, 2, "#ff9f0a"))
+    i.add(rrect(60, 84, 32, 4, 2, "#9a9aa3"))
+    return i.finish()
 
 
 def icon_editor_clean():

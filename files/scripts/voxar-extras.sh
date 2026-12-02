@@ -11,6 +11,22 @@ echo "Voxar extras : Fedora ${FEDORA} / ${ARCH}"
 # Police Inter (la plus proche de la police système de macOS, libre)
 dnf -y install --skip-unavailable rsms-inter-fonts || echo "Inter indisponible, on garde Noto Sans"
 
+# Style d'applications Darkly (fork moderne de Breeze, C++ natif : transparence,
+# flou, coins arrondis, animations). Habille toutes les applis Qt/KDE.
+DARKLY_URL="https://copr.fedorainfracloud.org/coprs/deltacopy/darkly/repo/fedora-${FEDORA}/deltacopy-darkly-fedora-${FEDORA}.repo"
+if curl -fsSL "$DARKLY_URL" -o /etc/yum.repos.d/voxar-darkly.repo; then
+    dnf -y install --skip-unavailable --setopt=skip_if_unavailable=True darkly \
+        || echo "darkly non installable ici"
+    rm -f /etc/yum.repos.d/voxar-darkly.repo
+fi
+if compgen -G "/usr/lib*/qt6/plugins/styles/darkly*.so" >/dev/null; then
+    echo "Darkly installé"
+else
+    echo "Darkly indisponible : style Breeze conservé"
+    sed -i 's/^widgetStyle=Darkly$/widgetStyle=Breeze/' /etc/xdg/kdeglobals \
+        /usr/share/plasma/look-and-feel/org.voxar.desktop/contents/defaults
+fi
+
 # Effet KWin "Glass" (flou + réfraction façon liquid glass), dépôt COPR
 REPO_URL="https://copr.fedorainfracloud.org/coprs/ama1470/kwin-effects-glass/repo/fedora-${FEDORA}/ama1470-kwin-effects-glass-fedora-${FEDORA}.repo"
 if curl -fsSL "$REPO_URL" -o /etc/yum.repos.d/voxar-glass.repo; then

@@ -1,4 +1,6 @@
 [KDE]
+# Style des applications : Darkly (verre, flou, coins arrondis) ; Breeze si indisponible
+widgetStyle=Darkly
 LookAndFeelPackage=org.voxar.desktop
 # Animations 2x plus rapides : plus réactif
 AnimationDurationFactor=0.5

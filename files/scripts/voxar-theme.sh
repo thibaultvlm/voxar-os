@@ -99,7 +99,71 @@ else
 fi
 
 # ---------------------------------------------------------------------------
-# 4. Cache d'icônes (utile aux applis GTK ; KDE a son propre cache)
+# 4. Noms d'applications façon macOS (dans le Launchpad, le dock, les menus)
+#    On remplace seulement le nom principal de la section [Desktop Entry],
+#    pas celui des actions (clic droit).
+# ---------------------------------------------------------------------------
+rename_app() {
+    local file="/usr/share/applications/$1.desktop" name="$2"
+    [ -f "$file" ] || { log "appli $1 absente, nom non modifié"; return; }
+    awk -v name="$name" '
+        /^\[/ { inmain = ($0 == "[Desktop Entry]") }
+        inmain && /^Name(\[[^]]*\])?=/ { if (!done) { print "Name=" name; done = 1 } ; next }
+        { print }
+    ' "$file" > "$file.voxar" && mv "$file.voxar" "$file"
+}
+rename_app org.kde.dolphin              "Fichiers"
+rename_app systemsettings               "Réglages"
+rename_app org.kde.discover             "Logithèque"
+rename_app org.kde.konsole              "Terminal"
+rename_app org.kde.kwrite               "Éditeur de texte"
+rename_app org.kde.plasma-systemmonitor "Moniteur d'activité"
+rename_app org.kde.spectacle            "Capture d'écran"
+rename_app org.kde.gwenview             "Visionneuse"
+rename_app org.kde.okular               "Documents"
+rename_app org.kde.ark                  "Archives"
+rename_app org.kde.kcalc                "Calculette"
+rename_app org.kde.kinfocenter          "Informations système"
+rename_app org.kde.plasma.emojier       "Emojis"
+rename_app org.kde.filelight            "Analyse du disque"
+rename_app org.kde.partitionmanager     "Utilitaire de disque"
+rename_app org.kde.plasma-welcome       "Bienvenue"
+rename_app org.kde.khelpcenter          "Aide"
+log "noms d'applications mis à jour"
+
+# Outils techniques masqués du Launchpad (toujours lançables depuis le Terminal ou la recherche)
+hide_app() {
+    local file="/usr/share/applications/$1.desktop"
+    [ -f "$file" ] || return
+    awk '
+        /^\[/ { if (inmain && !done) { print "NoDisplay=true"; done = 1 } ; inmain = ($0 == "[Desktop Entry]") }
+        inmain && /^NoDisplay=/ { next }
+        { print }
+        END { if (inmain && !done) print "NoDisplay=true" }
+    ' "$file" > "$file.voxar" && mv "$file.voxar" "$file"
+}
+for app in org.kde.drkonqi.coredump.gui org.kde.kdebugsettings org.kde.kmenuedit org.kde.kjournaldbrowser \
+           org.kde.kcharselect org.kde.krfb org.kde.kwalletmanager org.kde.kdeconnect.sms org.kde.kfind \
+           org.kde.kdeconnect.nonplasma org.freedesktop.IBus.Setup ibus-setup nvtop htop; do
+    hide_app "$app"
+done
+log "outils techniques masqués du Launchpad"
+
+
+# ---------------------------------------------------------------------------
+# Couleurs VoxarDark inscrites dans la config système : sans ça, un nouveau
+# compte a les applis en clair tant que le thème n'a pas été réappliqué.
+# ---------------------------------------------------------------------------
+SCHEME=/usr/share/color-schemes/VoxarDark.colors
+if [ -f "$SCHEME" ] && ! grep -q '^\[Colors:Window\]' /etc/xdg/kdeglobals; then
+    { echo; echo "# --- Couleurs VoxarDark (copiées depuis $SCHEME) ---"
+      awk '/^\[(Colors:|ColorEffects:|WM\])/ { keep = 1 } /^\[General\]|^\[KDE\]/ { keep = 0 } keep' "$SCHEME"
+    } >> /etc/xdg/kdeglobals
+    log "couleurs VoxarDark appliquées par défaut"
+fi
+
+# ---------------------------------------------------------------------------
+# 5. Cache d'icônes (utile aux applis GTK ; KDE a son propre cache)
 # ---------------------------------------------------------------------------
 if command -v gtk-update-icon-cache >/dev/null 2>&1; then
     gtk-update-icon-cache -q -f /usr/share/icons/Voxar || true

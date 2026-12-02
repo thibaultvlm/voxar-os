@@ -1,0 +1,3 @@
+# Voxar OS : pas d'écran "Bienvenue dans Fedora" au premier démarrage
+[Module-kded_plasma_welcome]
+autoload=false

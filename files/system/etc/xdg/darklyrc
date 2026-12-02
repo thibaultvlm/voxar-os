@@ -1,0 +1,30 @@
+# Voxar OS - style des applications (Darkly) : verre liquide façon macOS
+[Common]
+CornerRadius=10
+ShadowSize=ShadowLarge
+ShadowIntensity=Medium
+OutlineCloseButton=false
+
+[Style]
+# Animations douces mais rapides
+AnimationsEnabled=true
+AnimationsDuration=180
+StackedWidgetTransitionsEnabled=true
+ProgressBarAnimated=true
+# Verre : menus, barres d'outils et barre latérale de Fichiers translucides (flou KWin derrière)
+MenuOpacity=78
+MenuBarOpacity=86
+ToolBarOpacity=86
+TabBarOpacity=90
+DolphinSidebarOpacity=55
+DolphinViewOpacity=100
+# Look épuré
+ToolBarDrawItemSeparator=false
+ToolBarDrawSeparator=false
+TabBarDrawCenteredTabs=true
+TitleWidgetDrawFrame=false
+SidePanelDrawFrame=false
+DockWidgetDrawFrame=false
+ViewDrawTreeBranchLines=false
+NewDolphinSelectionStyle=true
+DisableDolphinUrlNavigatorBackground=false

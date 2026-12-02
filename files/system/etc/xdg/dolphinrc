@@ -1,0 +1,13 @@
+# Voxar OS - Fichiers (Dolphin), façon Finder
+[General]
+ShowFullPath=false
+ShowStatusBar=false
+RememberOpenedTabs=false
+
+[MainWindow]
+# Les menus vont dans la barre du haut (menu global), comme sur macOS
+MenuBar=Disabled
+
+[IconsMode]
+IconSize=64
+PreviewSize=64

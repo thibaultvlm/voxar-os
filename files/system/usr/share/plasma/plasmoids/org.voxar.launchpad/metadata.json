@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [ { "Name": "Thibault" } ],
+        "Category": "Application Launchers",
+        "Description": "Toutes les applications en plein écran, avec recherche",
+        "Icon": "voxar-launchpad",
+        "Id": "org.voxar.launchpad",
+        "License": "GPL-2.0-or-later",
+        "Name": "Launchpad Voxar",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": [ "org.kde.plasma.launchermenu" ]
+}

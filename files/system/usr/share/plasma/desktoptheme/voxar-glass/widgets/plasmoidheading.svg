@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="188" height="10" viewBox="0 0 188 10">
+<defs></defs>
+<g id="hint-stretch-borders"><rect x="2" y="2" width="2" height="2" fill="none"/></g>
+<g id="header-topleft"><rect x="8" y="2" width="4" height="4" fill="none"/></g>
+<g id="header-topright"><rect x="16" y="2" width="4" height="4" fill="none"/></g>
+<g id="header-left"><rect x="24" y="2" width="4" height="4" fill="none"/></g>
+<g id="header-center"><rect x="32" y="2" width="4" height="4" fill="none"/></g>
+<g id="header-right"><rect x="40" y="2" width="4" height="4" fill="none"/></g>
+<g id="header-bottomleft"><rect x="48" y="2" width="4" height="4" fill="none"/></g>
+<g id="header-bottomright"><rect x="56" y="2" width="4" height="4" fill="none"/></g>
+<g id="header-top"><rect x="64" y="2" width="4" height="4" fill="none"/></g>
+<g id="header-bottom"><rect x="72" y="2" width="4" height="4" fill="none"/><rect x="72" y="5" width="4" height="1" fill="#ffffff" fill-opacity="0.09"/></g>
+<g id="footer-topleft"><rect x="80" y="2" width="4" height="4" fill="none"/></g>
+<g id="footer-topright"><rect x="88" y="2" width="4" height="4" fill="none"/></g>
+<g id="footer-left"><rect x="96" y="2" width="4" height="4" fill="none"/></g>
+<g id="footer-center"><rect x="104" y="2" width="4" height="4" fill="none"/></g>
+<g id="footer-right"><rect x="112" y="2" width="4" height="4" fill="none"/></g>
+<g id="footer-bottomleft"><rect x="120" y="2" width="4" height="4" fill="none"/></g>
+<g id="footer-bottomright"><rect x="128" y="2" width="4" height="4" fill="none"/></g>
+<g id="footer-top"><rect x="136" y="2" width="4" height="4" fill="none"/><rect x="136" y="5" width="4" height="1" fill="#ffffff" fill-opacity="0.09"/></g>
+<g id="footer-bottom"><rect x="144" y="2" width="4" height="4" fill="none"/></g>
+<g id="hint-top-margin"><rect x="152" y="2" width="1" height="6" fill="none"/></g>
+<g id="hint-left-margin"><rect x="157" y="2" width="8" height="1" fill="none"/></g>
+<g id="hint-right-margin"><rect x="169" y="2" width="8" height="1" fill="none"/></g>
+<g id="hint-bottom-margin"><rect x="181" y="2" width="1" height="6" fill="none"/></g>
+</svg>

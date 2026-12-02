@@ -31,10 +31,8 @@ topBar.location = "top";
 topBar.height = 30;
 topBar.floating = false;
 
-// Logo Voxar = menu principal (comme le menu Pomme)
-var logo = topBar.addWidget("org.kde.plasma.kickoff");
-logo.currentConfigGroup = ["General"];
-logo.writeConfig("icon", "voxar-menu");
+// Logo Voxar = menu Voxar (comme le menu Pomme)
+topBar.addWidget("org.voxar.menu");
 
 // Menus de l'application active (Fichier, Édition...)
 topBar.addWidget("org.kde.plasma.appmenu");
@@ -49,6 +47,11 @@ clock.writeConfig("showDate", "true");
 clock.writeConfig("dateDisplayFormat", 1);
 clock.writeConfig("dateFormat", "custom");
 clock.writeConfig("customDateFormat", "ddd d MMM");
+// Taille de texte fixe, comme la barre de menus macOS (sinon Plasma l'étire à la hauteur de la barre)
+clock.writeConfig("autoFontAndSize", "false");
+clock.writeConfig("fontFamily", "Inter");
+clock.writeConfig("fontWeight", 500);
+clock.writeConfig("fontSize", 10);
 makeGlass(topBar);
 
 // --- Dock : flottant, centré, en verre ---
@@ -61,9 +64,7 @@ dock.floating = true;
 dock.hiding = "dodgewindows";
 
 // Launchpad : toutes les applis en plein écran
-var launchpad = dock.addWidget("org.kde.plasma.kickerdash");
-launchpad.currentConfigGroup = ["General"];
-launchpad.writeConfig("icon", "voxar-launchpad");
+dock.addWidget("org.voxar.launchpad");
 
 var tasks = dock.addWidget("org.kde.plasma.icontasks");
 tasks.currentConfigGroup = ["General"];
