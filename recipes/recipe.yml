@@ -29,6 +29,7 @@ modules:
         - gamemode
         - mangohud
         - htop
+        - papirus-icon-theme   # icônes colorées pour le dock et les applis
 
   # --- Branding Voxar OS ---
   - type: script

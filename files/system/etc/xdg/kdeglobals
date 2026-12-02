@@ -1,2 +1,8 @@
 [KDE]
 LookAndFeelPackage=org.voxar.desktop
+
+[General]
+AccentColor=109,76,245
+
+[Icons]
+Theme=Papirus-Dark
