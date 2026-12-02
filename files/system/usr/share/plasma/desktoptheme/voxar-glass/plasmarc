@@ -1,0 +1,14 @@
+# Voxar Glass : réglages du verre derrière le dock, la barre et les popups.
+# Le flou est fait par KWin ; ici on règle la saturation et la luminosité
+# de ce qui est vu à travers le verre (effet "liquid glass").
+[ContrastEffect]
+enabled=true
+contrast=0.25
+intensity=0.8
+saturation=1.9
+
+[AdaptiveTransparency]
+enabled=true
+
+[BlurBehindEffect]
+enabled=true

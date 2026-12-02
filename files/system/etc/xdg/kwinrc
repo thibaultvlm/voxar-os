@@ -1,10 +1,15 @@
 [org.kde.kdecoration2]
-library=org.kde.breeze
-theme=Breeze
-# Boutons de fenêtre à gauche, dans l'ordre macOS : fermer, réduire, agrandir
+# Décoration "Voxar Glass" : feux tricolores façon macOS, coins arrondis.
+# Le moteur est choisi à la construction (voxar-theme.sh) : Aurorae v2 natif,
+# sinon v1, sinon Breeze.
+library=org.kde.kwin.aurorae.v2
+theme=__aurorae__svg__VoxarGlass
+# Boutons à gauche, dans l'ordre macOS : fermer, réduire, agrandir
 ButtonsOnLeft=XIA
 ButtonsOnRight=
 ShowToolTips=false
+BorderSize=Normal
+BorderSizeAuto=false
 
 [Compositing]
 # Jeux en plein écran : latence minimale
@@ -16,10 +21,12 @@ contrastEnabled=true
 # Effets décoratifs coûteux désactivés
 wobblywindowsEnabled=false
 magiclampEnabled=false
+translucencyEnabled=false
 
 [Effect-blur]
-BlurStrength=10
-NoiseStrength=2
+# Flou fort mais pas maximal : verre bien dépoli, coût GPU raisonnable
+BlurStrength=8
+NoiseStrength=0
 
 [Windows]
 # Coins d'écran sans actions surprises

@@ -1,0 +1,11 @@
+{
+    "KPlugin": {
+        "Authors": [ { "Name": "Thibault" } ],
+        "Description": "Thème Plasma « verre liquide » de Voxar OS",
+        "Id": "voxar-glass",
+        "License": "GPL-2.0-or-later",
+        "Name": "Voxar Glass",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

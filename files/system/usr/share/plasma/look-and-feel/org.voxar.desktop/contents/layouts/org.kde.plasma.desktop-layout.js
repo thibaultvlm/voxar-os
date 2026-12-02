@@ -1,6 +1,6 @@
 // =========================================
-//  Voxar OS - disposition du bureau
-//  Barre du haut translucide façon macOS + dock en verre flouté
+//  Voxar OS - disposition du bureau, façon macOS
+//  Barre de menus fine en haut + dock en verre flottant en bas
 // =========================================
 
 // Rend un panneau translucide (le flou KWin passe derrière = effet verre)
@@ -25,28 +25,30 @@ for (var i = 0; i < allDesktops.length; i++) {
     d.writeConfig("Image", "file:///usr/share/wallpapers/Voxar/");
 }
 
-// --- Barre du haut : fine, collée en haut, translucide ---
+// --- Barre de menus : logo, menus de l'appli active, ... , icônes système, date + heure ---
 var topBar = new Panel;
 topBar.location = "top";
-topBar.height = 28;
+topBar.height = 30;
 topBar.floating = false;
 
+// Logo Voxar = menu principal (comme le menu Pomme)
 var logo = topBar.addWidget("org.kde.plasma.kickoff");
 logo.currentConfigGroup = ["General"];
-logo.writeConfig("icon", "voxar-start");
+logo.writeConfig("icon", "voxar-menu");
 
+// Menus de l'application active (Fichier, Édition...)
 topBar.addWidget("org.kde.plasma.appmenu");
 topBar.addWidget("org.kde.plasma.panelspacer");
 
+topBar.addWidget("org.kde.plasma.systemtray");
+
+// Date et heure à droite, comme sur macOS : "mer. 2 déc. 09:41"
 var clock = topBar.addWidget("org.kde.plasma.digitalclock");
 clock.currentConfigGroup = ["Appearance"];
 clock.writeConfig("showDate", "true");
 clock.writeConfig("dateDisplayFormat", 1);
 clock.writeConfig("dateFormat", "custom");
 clock.writeConfig("customDateFormat", "ddd d MMM");
-
-topBar.addWidget("org.kde.plasma.panelspacer");
-topBar.addWidget("org.kde.plasma.systemtray");
 makeGlass(topBar);
 
 // --- Dock : flottant, centré, en verre ---
@@ -58,9 +60,10 @@ dock.lengthMode = "fit";
 dock.floating = true;
 dock.hiding = "dodgewindows";
 
-var start = dock.addWidget("org.kde.plasma.kickoff");
-start.currentConfigGroup = ["General"];
-start.writeConfig("icon", "voxar-start");
+// Launchpad : toutes les applis en plein écran
+var launchpad = dock.addWidget("org.kde.plasma.kickerdash");
+launchpad.currentConfigGroup = ["General"];
+launchpad.writeConfig("icon", "voxar-launchpad");
 
 var tasks = dock.addWidget("org.kde.plasma.icontasks");
 tasks.currentConfigGroup = ["General"];
@@ -74,6 +77,10 @@ tasks.writeConfig("launchers", [
 ]);
 tasks.writeConfig("showOnlyCurrentDesktop", "false");
 tasks.writeConfig("iconSpacing", 2);
+// Une seule icône par appli, même avec plusieurs fenêtres (comme le dock macOS)
+tasks.writeConfig("groupingStrategy", 1);
 
+// Séparateur puis corbeille, à droite du dock
+dock.addWidget("org.kde.plasma.marginsseparator");
 dock.addWidget("org.kde.plasma.trash");
 makeGlass(dock);

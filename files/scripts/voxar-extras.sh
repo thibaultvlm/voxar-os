@@ -23,6 +23,34 @@ else
 fi
 
 if rpm -q kwin-effects-glass >/dev/null 2>&1; then
-    echo "kwin-effects-glass installé"
+    # Le paquet n'est pas lié à une version précise de KWin : on vérifie que le
+    # plugin se charge bien avec le KWin de l'image (aucun symbole manquant).
+    # Sinon on le retire, pour ne pas se retrouver sans aucun flou.
+    PLUGIN=$(rpm -ql kwin-effects-glass | grep -E '/kwin/effects/plugins/glass\.so$' | head -n1)
+    if [ -n "$PLUGIN" ] && ! ldd -r "$PLUGIN" 2>&1 | grep -q 'undefined symbol'; then
+        echo "kwin-effects-glass installé et compatible : activation"
+        # Le plugin remplace le flou standard (les deux ensemble = double flou)
+        sed -i 's/^blurEnabled=true$/blurEnabled=false\nglassEnabled=true/' /etc/xdg/kwinrc
+        cat >> /etc/xdg/kwinrc <<'EOF'
+
+[Effect-blurplus]
+# Verre liquide : flou + saturation, réfraction sur les bords du dock,
+# des popups et des infobulles uniquement (pas sur les fenêtres = moins de GPU)
+BlurStrength=6
+DockBlurStrength=7
+DecorationBlurStrength=6
+NoiseStrength=0
+DockNoiseStrength=0
+Saturation=1.4
+RefractionStrength=0.6
+RefractionEdgeSize=16
+RefractionRGBFringing=0.1
+RefractionExcludeWindows=true
+TopCornerRadius=12
+EOF
+    else
+        echo "kwin-effects-glass incompatible avec ce KWin : retiré, flou standard conservé"
+        dnf -y remove kwin-effects-glass || true
+    fi
 fi
 exit 0

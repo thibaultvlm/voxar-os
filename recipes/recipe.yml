@@ -30,11 +30,12 @@ modules:
         - htop
         - papirus-icon-theme
 
-  # --- Branding + paquets optionnels (police Inter, effet Glass) ---
+  # --- Branding, paquets optionnels (police Inter, effet Glass), thème liquid glass ---
   - type: script
     scripts:
       - branding.sh
       - voxar-extras.sh
+      - voxar-theme.sh
 
   # --- Services inutiles au démarrage ---
   - type: systemd

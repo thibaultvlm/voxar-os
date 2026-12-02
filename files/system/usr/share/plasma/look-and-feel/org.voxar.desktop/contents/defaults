@@ -6,10 +6,10 @@ ColorScheme=VoxarDark
 AccentColor=109,76,245
 
 [kdeglobals][Icons]
-Theme=Papirus-Dark
+Theme=Voxar
 
 [plasmarc][Theme]
-name=breeze-dark
+name=voxar-glass
 
 [kcminputrc][Mouse]
 cursorTheme=breeze_cursors
@@ -18,10 +18,11 @@ cursorTheme=breeze_cursors
 LayoutName=org.kde.breeze.desktop
 
 [kwinrc][org.kde.kdecoration2]
-library=org.kde.breeze
-theme=Breeze
+library=org.kde.kwin.aurorae.v2
+theme=__aurorae__svg__VoxarGlass
 ButtonsOnLeft=XIA
 ButtonsOnRight=
 
 [ksplashrc][KSplash]
-Theme=org.kde.breeze.desktop
+Engine=KSplashQML
+Theme=org.voxar.desktop

@@ -2,11 +2,11 @@
     "KPackageStructure": "Plasma/LookAndFeel",
     "KPlugin": {
         "Authors": [ { "Name": "Thibault" } ],
-        "Description": "Thème global de Voxar OS",
+        "Description": "Thème global de Voxar OS : verre liquide façon macOS",
         "Id": "org.voxar.desktop",
         "License": "GPL-2.0-or-later",
         "Name": "Voxar",
-        "Version": "0.1"
+        "Version": "0.3"
     },
     "X-Plasma-APIVersion": "2"
 }

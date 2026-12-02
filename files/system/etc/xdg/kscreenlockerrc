@@ -1,0 +1,11 @@
+[Greeter]
+WallpaperPlugin=org.kde.image
+
+[Greeter][LnF][General]
+alwaysShowClock=true
+hideClockWhenIdle=false
+showMediaControls=true
+
+[Greeter][Wallpaper][org.kde.image][General]
+Image=file:///usr/share/wallpapers/Voxar/
+PreviewImage=file:///usr/share/wallpapers/Voxar/
